@@ -80,26 +80,85 @@ that honours the same two rules — proxy `/api/*`, fall back to `index.html`. D
 `serve -s` alone: it has no proxy rule, so `/api` returns the SPA shell and the app silently
 shows "Cannot reach the API".
 
-## nginx on the VPS (backend)
+## nginx reverse proxy (TLS on a subdomain)
+
+The frontend hosted on Vercel needs a **public HTTPS URL** for the API. `blockdiumd serve` binds
+`127.0.0.1:8080`, so nginx terminates TLS and forwards to it.
+
+A ready script lives in the backend repo at `scripts/nginx-setup.sh`. Edit two variables and run:
+
+```bash
+DOMAIN="api.blockdium.io"
+CERT_EMAIL="you@example.com"
+sudo bash scripts/nginx-setup.sh
+```
+
+It installs nginx + certbot, writes the vhost, disables the stock `default` site (which
+otherwise answers on port 80 for unmatched hosts), gets a Let's Encrypt certificate with an
+HTTP→HTTPS redirect, then calls `https://$DOMAIN/api/v1/capabilities` to prove it works.
+
+### Prerequisites
+
+1. **DNS first.** `api.blockdium.io` → the VPS IP *before* running the script. Certbot uses an
+   HTTP-01 challenge and fails if the record does not resolve yet.
+2. **Ports 80 and 443 open:** `sudo ufw allow 80,443/tcp`
+3. **The API running** — `systemctl status blockdium-api`. The script warns but continues if it
+   is down, and you would see 502s until it is up.
+
+### The generated vhost
 
 ```nginx
 server {
-  server_name api.blockdium.io;
+    listen 80;
+    server_name api.blockdium.io;
 
-  location /api/ {
-    proxy_pass http://127.0.0.1:8080/api/;
-    proxy_set_header Host $host;
-    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-    proxy_set_header X-Forwarded-Proto $scheme;
-  }
+    location /api/ {
+        proxy_pass http://127.0.0.1:8080/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Host              $host;
+        proxy_set_header X-Real-IP         $remote_addr;
+        proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 30s;
+    }
 
-  # Nothing else is public on this host.
-  location / { return 404; }
+    location / { return 404; }
 }
 ```
 
-TLS via `certbot --nginx -d api.blockdium.io`. The backend stays bound to `127.0.0.1:8080`
-and is reachable only through this proxy.
+Certbot rewrites this file in place to add `listen 443 ssl`, the certificate paths and the
+port-80 redirect. Do not hand-edit those blocks — certbot owns them and its renewal overwrites
+them.
+
+### Wiring the frontend to it
+
+Set the API URL at build time **and** allow the frontend origin on the backend:
+
+```bash
+# Vercel → Project → Settings → Environment Variables
+VITE_API_BASE_URL=https://api.blockdium.io
+```
+
+```ini
+# /etc/systemd/system/blockdium-api.service
+Environment=BLOCKDIUM_CORS_ORIGINS=https://blockdium.io
+```
+
+Both are needed for a cross-origin setup: the first tells the browser where to send requests,
+the second tells the API to accept them. Miss the second and every request fails CORS while the
+proxy looks perfectly healthy.
+
+> **Alternative — no CORS at all.** Rewrite `/api/*` on the frontend host to
+> `https://api.blockdium.io` so the browser only ever talks to `blockdium.io`. Then leave both
+> variables unset. One less thing to misconfigure, at the cost of routing API traffic through
+> Vercel's edge.
+
+### Verifying
+
+```bash
+curl -i https://api.blockdium.io/api/v1/capabilities            # 200 + JSON
+curl -s -o /dev/null -w '%{http_code}\n' https://api.blockdium.io/   # 404 — nothing else exposed
+```
 
 ## Build and release
 

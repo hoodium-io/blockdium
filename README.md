@@ -81,19 +81,22 @@ dependency would cost more than it saves.
 
 Requires Node.js 20+.
 
-The frontend talks to the Blockdium API over CORS, so the backend must allow this
-origin:
-
 ```bash
-# terminal 1 — backend (private repo)
-BLOCKDIUM_CORS_ORIGINS=http://localhost:5173 make serve
-
-# terminal 2 — frontend
 npm install
 npm run dev          # http://localhost:5173
 ```
 
 Point at a different API with `VITE_API_BASE_URL=http://host:8080 npm run dev`.
+
+Running against a backend on this machine means starting it with this origin allowed,
+otherwise the browser blocks every request:
+
+```bash
+BLOCKDIUM_CORS_ORIGINS=http://localhost:5173 make serve
+```
+
+That line is for local development only. Production does not use it — see
+[Deployment](#deployment).
 
 ### Environment
 
@@ -133,6 +136,45 @@ indistinguishable from a broken one.
 
 > **Note on typechecking:** the root `tsconfig.json` uses `"files": []` with project
 > references, so `tsc --noEmit` checks **nothing** and exits 0. Use `tsc -b`.
+
+## Deployment
+
+The frontend calls the Blockdium API remotely. Two ways, and they differ in one
+setting — **CORS**.
+
+| | How the browser reaches the API | CORS setting |
+|---|---|---|
+| **A. Proxy** (preferred) | The frontend host rewrites `/api/*` to the API | **None.** Same origin, so CORS never applies. |
+| **B. Direct** | Browser calls `https://api.blockdium.io` | `BLOCKDIUM_CORS_ORIGINS='https://blockdium.io'` on the API |
+
+### A — proxy (recommended)
+
+Leave `VITE_API_BASE_URL` **unset**; the build then calls its own origin. On the frontend host
+(Vercel, Netlify, etc.) add a rewrite:
+
+```
+/api/*  →  https://api.blockdium.io/api/*
+```
+
+Nothing on the API side needs configuring.
+
+### B — direct
+
+```bash
+VITE_API_BASE_URL=https://api.blockdium.io
+```
+
+and start the API with the production origin allowed:
+
+```bash
+BLOCKDIUM_CORS_ORIGINS='https://blockdium.io' blockdiumd serve
+```
+
+The value must be the **exact origin** — scheme and host, no trailing slash. `http` instead of
+`https`, or a trailing `/`, means the browser still blocks every request.
+
+Full setup — VPS, TLS, nginx, systemd, frontend host — is in
+[`docs/deployment.md`](docs/deployment.md).
 
 ## Structure
 
