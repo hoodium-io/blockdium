@@ -1,7 +1,8 @@
 {
   "name": "blockdium",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "author": "built by Evorz Labs & the Hoodium Team",
   "type": "module",
   "scripts": {
     "dev": "vite",
