@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
+    "start": "serve -s dist -l $PORT",
     "typecheck": "tsc -b --force"
   },
   "dependencies": {
@@ -17,6 +18,7 @@
     "react-router-dom": "^7.1.1"
   },
   "devDependencies": {
+    "serve": "^14.2.4",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
