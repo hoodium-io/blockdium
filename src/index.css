@@ -1433,8 +1433,8 @@ nav.pager {
 
 .dpona__label {
   font-size: 12px;
-  /* `PONA` uppercase by hand, `diff` lowercase by hand — no text-transform, so the two
-     halves can differ in case. */
+  /* `PONA` uppercase by hand, `DIFF` uppercase by hand — no text-transform, so the two
+     halves can be styled independently. */
   letter-spacing: 0.06em;
   color: var(--text-muted);
 }
@@ -1444,9 +1444,8 @@ nav.pager {
   font-weight: 700;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
-}
-
-.dpona__value.is-active {
+  /* Gold at every value, including zero: the number is the focal point of the card and a
+     zero is still an answer worth reading. */
   color: var(--accent);
 }
 
@@ -1618,9 +1617,7 @@ nav.pager {
 
 /* Copyright bar: separated from the descriptive block above. */
 .footer__legal {
-  /* Warm, faded gold rather than the full accent: this rule closes the page and only needs
-     to be sensed, not read as a highlight. */
-  border-top: 1px solid rgba(255, 165, 0, 0.45);
+  border-top: 1px solid var(--border);
 }
 
 .footer__legal-inner {
@@ -1791,10 +1788,11 @@ nav.pager {
   letter-spacing: -0.01em;
 }
 
-/* Only DIFF is emphasised, so the pair still reads as one label. */
+/* Only DIFF is emphasised in gold, so the pair still reads as one label. */
 .dpona__label-strong {
   font-weight: 700;
-  color: var(--text);
+  color: var(--accent);
+  text-transform: uppercase;
 }
 
 /* ---------- header right cluster + external links ---------- */

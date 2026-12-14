@@ -182,7 +182,7 @@ function DPonaCard({
 
             <div className="dpona__diff">
               <span className="dpona__label">
-                PONA <strong className="dpona__label-strong">Diff</strong>
+                PONA <strong className="dpona__label-strong">DIFF</strong>
               </span>
               <span className={`dpona__value${t.pona_diff > 0 ? ' is-active' : ''}`}>
                 {groupDigits(t.pona_diff)}
