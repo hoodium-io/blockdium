@@ -46,14 +46,6 @@
 
   --ok: #3fb950;
   --fail: #f85149;
-
-  /*
-   * Muted gold for panel borders: the same hue as the accent, but about a third of its
-   * brightness, so cards read as framed rather than highlighted. Contrast against
-   * --bg-raised is 3.7:1, which is visible without competing with the accent used on
-   * the header and footer rules.
-   */
-  --border-gold: #96733a;
 }
 
 
@@ -1372,12 +1364,12 @@ nav.pager {
 }
 
 /*
- * Muted-gold bordered card, used for the headline surfaces on the overview: the two
- * PoNA cards and Latest Blocks. Softer than the accent so a page with several of them
- * does not read as a wall of highlight.
+ * Accent-coloured card heading. Applied to the three headline panels on the overview
+ * (PoNA band distribution, dPONA, Latest blocks) so they are identifiable at a glance
+ * without giving each panel a gold border.
  */
-.card--accent {
-  border-color: var(--border-gold);
+.card__title--accent {
+  color: var(--accent);
 }
 
 .card--narrow h2 {

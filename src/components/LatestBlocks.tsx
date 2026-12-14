@@ -16,7 +16,7 @@ export function LatestBlocks({
 }) {
   return (
     <div className="card">
-      <h2>Latest blocks</h2>
+      <h2 className="card__title--accent">Latest blocks</h2>
       <StateGate isLoading={isLoading} error={error} data={data} emptyMessage="No blocks indexed yet.">
         {(d) => (
           <table className="table table--compact">
