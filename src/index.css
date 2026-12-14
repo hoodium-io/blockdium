@@ -46,6 +46,14 @@
 
   --ok: #3fb950;
   --fail: #f85149;
+
+  /*
+   * Muted gold for panel borders: the same hue as the accent, but about a third of its
+   * brightness, so cards read as framed rather than highlighted. Contrast against
+   * --bg-raised is 3.7:1, which is visible without competing with the accent used on
+   * the header and footer rules.
+   */
+  --border-gold: #96733a;
 }
 
 
@@ -131,9 +139,7 @@ code,
   gap: 16px;
   padding-top: 6px;
   padding-bottom: 6px;
-  /* Faint gold, not the solid accent: this line separates two rows INSIDE the header and
-     must not compete with the header's own accent border below. */
-  border-bottom: 1px solid rgba(255, 165, 0, 0.35);
+  border-bottom: 1px solid var(--border);
   font-size: 12px;
   color: var(--text-muted);
 }
@@ -1366,12 +1372,12 @@ nav.pager {
 }
 
 /*
- * Gold-bordered card, used for the headline surfaces on the overview: the two PoNA
- * cards and Latest Blocks. Not applied to every card — if all of them were gold, the
- * accent would stop marking anything out.
+ * Muted-gold bordered card, used for the headline surfaces on the overview: the two
+ * PoNA cards and Latest Blocks. Softer than the accent so a page with several of them
+ * does not read as a wall of highlight.
  */
 .card--accent {
-  border-color: var(--accent);
+  border-color: var(--border-gold);
 }
 
 .card--narrow h2 {
