@@ -255,7 +255,7 @@ h3 {
 }
 
 .footer {
-  border-top: 1px solid var(--accent);
+  border-top: 1px solid var(--border);
   color: var(--text-muted);
   font-size: 12px;
   margin-top: 32px;
@@ -1372,6 +1372,14 @@ nav.pager {
   color: var(--accent);
 }
 
+/*
+ * Faded gold card border, matching the copyright rule at the foot of the page. Used on
+ * Latest blocks, where the panel should feel slightly raised without a full accent edge.
+ */
+.card--gold {
+  border-color: rgba(255, 165, 0, 0.45);
+}
+
 .card--narrow h2 {
   margin-bottom: 10px;
 }
@@ -1610,7 +1618,9 @@ nav.pager {
 
 /* Copyright bar: separated from the descriptive block above. */
 .footer__legal {
-  border-top: 1px solid var(--border);
+  /* Warm, faded gold rather than the full accent: this rule closes the page and only needs
+     to be sensed, not read as a highlight. */
+  border-top: 1px solid rgba(255, 165, 0, 0.45);
 }
 
 .footer__legal-inner {
@@ -1624,6 +1634,7 @@ nav.pager {
   gap: 16px;
   flex-wrap: wrap;
   font-size: 12px;
+  font-weight: 400;
 }
 
 .footer__links {
