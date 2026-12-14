@@ -82,6 +82,8 @@ dependency would cost more than it saves.
 Requires Node.js 20+.
 
 ```bash
+cd blockdium
+cp .env.example .env
 npm install
 npm run dev          # http://localhost:5173
 ```
