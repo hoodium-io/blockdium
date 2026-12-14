@@ -5,33 +5,49 @@
  * colour scale is the one place colour carries meaning. It runs from inert (zero,
  * the paid floor) to active (max, a busy block), so a reader can tell at a glance
  * whether the chain is being used — which is the point of showing PoNA at all.
+ *
+ * Palette follows hoodium.io: warm amber accent on a neutral near-black, rather than
+ * the cool blue-black an explorer usually defaults to.
  */
 
 :root {
-  --bg: #0b0f14;
-  --bg-raised: #121821;
-  --bg-hover: #1a2230;
-  --border: #22303f;
-  --text: #e6edf3;
-  --text-muted: #8b9bad;
-  --accent: #4cc2ff;
+  --bg: #1a1a1a;
+  --bg-raised: #202020;
+  --bg-hover: #2a2a2a;
+  --border: #333333;
+  --text: #e6e2d6;
+  --text-muted: #8a8578;
+  --accent: #ffa500;
   --mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
 
-  --band-zero: #55636f;
-  --band-single: #6b7f9e;
-  --band-duo: #6f89a8;
-  --band-trio: #7493b2;
-  --band-quart: #789ebc;
-  --band-quint: #7ca9c6;
-  --band-low: #3d8b7d;
-  --band-mid: #b8862b;
+  /*
+   * Band ramp. The accent is amber, so any band sitting in the yellow-orange range
+   * would be mistaken for a UI accent rather than a data value. Hues are spread
+   * deliberately: grey (inert) → blue → teal → green → yellow → orange → cyan.
+   *
+   * --band-max is a bright cyan, the furthest hue from the amber accent, so the
+   * busiest band is also the most visually distinct badge on the page.
+   */
+  --band-zero: #4a4a4a;
+  --band-single: #3d5a80;
+  --band-duo: #2f6f8f;
+  --band-trio: #276b78;
+  --band-quart: #2f6b45;
+  --band-quint: #6b8f2f;
+  --band-low: #b5b53d;
+  --band-mid: #e0c23d;
   --band-high: #e08a2b;
   --band-max: #4cc2ff;
-  --band-none: #444;
+  --band-none: #3a3a3a;
+
+  /* Text ON a badge: dark ink reads on the warm bands, paper reads on the cool ones. */
+  --band-ink: #06121a;
+  --band-paper: #f2efe6;
 
   --ok: #3fb950;
   --fail: #f85149;
 }
+
 
 * {
   box-sizing: border-box;
@@ -88,7 +104,7 @@ code,
   display: flex;
   flex-direction: column;
   background: var(--bg-raised);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--accent);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -115,7 +131,9 @@ code,
   gap: 16px;
   padding-top: 6px;
   padding-bottom: 6px;
-  border-bottom: 1px solid rgba(34, 48, 63, 0.6);
+  /* Faint gold, not the solid accent: this line separates two rows INSIDE the header and
+     must not compete with the header's own accent border below. */
+  border-bottom: 1px solid rgba(255, 165, 0, 0.35);
   font-size: 12px;
   color: var(--text-muted);
 }
@@ -177,7 +195,7 @@ code,
 
 .nav a:hover {
   background: var(--bg-hover);
-  color: var(--text);
+  color: var(--accent);
   text-decoration: none;
 }
 
@@ -239,7 +257,7 @@ h3 {
 }
 
 .footer {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--accent);
   color: var(--text-muted);
   font-size: 12px;
   margin-top: 32px;
@@ -406,12 +424,12 @@ h3 {
 
 .band--zero {
   background: var(--band-zero);
-  color: #e6edf3;
+  color: var(--band-paper);
 }
 
 .band--single {
   background: var(--band-single);
-  color: #e6edf3;
+  color: var(--band-paper);
 }
 
 /*
@@ -420,22 +438,22 @@ h3 {
  */
 .band--duo {
   background: var(--band-duo);
-  color: #e6edf3;
+  color: var(--band-paper);
 }
 
 .band--trio {
   background: var(--band-trio);
-  color: #e6edf3;
+  color: var(--band-paper);
 }
 
 .band--quart {
   background: var(--band-quart);
-  color: #e6edf3;
+  color: var(--band-paper);
 }
 
 .band--quint {
   background: var(--band-quint);
-  color: #e6edf3;
+  color: var(--band-ink);
 }
 
 .band--high {
@@ -700,7 +718,7 @@ h3 {
 
 .copy:hover {
   background: var(--bg-hover);
-  color: var(--text);
+  color: var(--accent);
 }
 
 .pager {
@@ -943,7 +961,7 @@ nav.pager {
 }
 
 .addnet__btn:hover:not(:disabled) {
-  border-color: #e4761b;
+  border-color: var(--accent);
 }
 
 .addnet__btn:disabled {
@@ -1298,7 +1316,7 @@ nav.pager {
 }
 
 .drawer__close:hover {
-  color: var(--text);
+  color: var(--accent);
 }
 
 .drawer__subtitle {
@@ -1345,6 +1363,15 @@ nav.pager {
 .card--compact {
   padding: 14px 16px;
   margin-bottom: 0; /* the grid supplies the gap */
+}
+
+/*
+ * Gold-bordered card, used for the headline surfaces on the overview: the two PoNA
+ * cards and Latest Blocks. Not applied to every card — if all of them were gold, the
+ * accent would stop marking anything out.
+ */
+.card--accent {
+  border-color: var(--accent);
 }
 
 .card--narrow h2 {
@@ -1482,7 +1509,7 @@ nav.pager {
 
 .scopefilter__btn:hover {
   border-color: var(--accent);
-  color: var(--text);
+  color: var(--accent);
 }
 
 /* An active filter must be visible at a glance, or the reader forgets it is on. */
@@ -1792,7 +1819,7 @@ nav.pager {
 
 .topbar__link:hover {
   background: var(--bg-hover);
-  color: var(--text);
+  color: var(--accent);
 }
 
 /* Join Now is the primary call to action, so it gets accent colour up front. */

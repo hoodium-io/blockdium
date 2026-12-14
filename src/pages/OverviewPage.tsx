@@ -125,7 +125,7 @@ function PonaBandsCard({
   data: PonaBands | undefined;
 }) {
   return (
-    <div className="card card--compact">
+    <div className="card card--accent card--compact">
       <h2>PoNA band distribution</h2>
 
       <StateGate isLoading={isLoading} error={error} data={data}>
@@ -166,7 +166,7 @@ function DPonaCard({
   data: PonaTier | undefined;
 }) {
   return (
-    <div className="card card--compact card--narrow">
+    <div className="card card--accent card--compact card--narrow">
       {/* `dPONA` exactly, so this heading overrides the card-h2 uppercase transform. */}
       <h2 className="dpona__title">dPONA</h2>
 

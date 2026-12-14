@@ -6,10 +6,13 @@
     which is the one thing that distinguishes Hoodium from any other chain. Drawn as filled
     rectangles rather than strokes so it stays legible at 16x16, where favicons are actually
     seen.
+
+    The bars run cool-to-warm rather than along the in-app band ramp: at favicon size only
+    three steps are visible, so they need to read as an unambiguous increase in intensity.
   -->
-  <rect width="32" height="32" rx="7" fill="#0b0f14"/>
-  <rect x="6.5" y="6.5" width="19" height="19" rx="4.5" fill="#121821" stroke="#4cc2ff" stroke-width="2"/>
-  <rect x="11" y="18" width="2.6" height="4.4" rx="0.6" fill="#55636f"/>
-  <rect x="14.8" y="15" width="2.6" height="7.4" rx="0.6" fill="#3d8b7d"/>
-  <rect x="18.6" y="11" width="2.6" height="11.4" rx="0.6" fill="#4cc2ff"/>
+  <rect width="32" height="32" rx="7" fill="#1a1a1a"/>
+  <rect x="6.5" y="6.5" width="19" height="19" rx="4.5" fill="#202020" stroke="#ffa500" stroke-width="2"/>
+  <rect x="11" y="18" width="2.6" height="4.4" rx="0.6" fill="#904711"/>
+  <rect x="14.8" y="15" width="2.6" height="7.4" rx="0.6" fill="#f7931a"/>
+  <rect x="18.6" y="11" width="2.6" height="11.4" rx="0.6" fill="#ffa500"/>
 </svg>
