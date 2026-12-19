@@ -67,7 +67,7 @@ export default function App() {
           <Link to="/" className="brand">
             Block<span>dium</span>
             <sup className="beta" title="Under heavy development — data and layout may change">
-              beta
+              beta 2
             </sup>
           </Link>
 
@@ -91,7 +91,7 @@ export default function App() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Buy HOODI
+              Join Now!
             </a>
 
             <a
