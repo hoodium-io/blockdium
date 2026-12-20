@@ -91,7 +91,7 @@ export default function App() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Join Now!
+              Buy HOODI
             </a>
 
             <a
